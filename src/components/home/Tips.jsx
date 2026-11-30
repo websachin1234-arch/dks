@@ -116,13 +116,13 @@ export default function Tips() {
         <div className="w-full">
           <div className="mb-14 flex flex-col gap-5 md:flex-row md:items-start justify-between">
             <div>
-              <h1
+              <h2
                 data-tip-title
                 className="max-w-112.75 font-semibold font-poppins text-[clamp(28px,4vw,48px)] text-rich-black leading-120 "
               >
                 Upholstery Tips,{" "}
                 <span className="text-custom-green">Care & Inspiration</span>
-              </h1>
+              </h2>
             </div>
             <p
               data-tip-copy
@@ -150,7 +150,7 @@ export default function Tips() {
                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                     className="object-cover transition-opacity duration-500 ease-out lg:group-hover:opacity-0 lg:group-focus-visible:opacity-0 motion-reduce:transition-none"
                   />
-                  <div className="absolute inset-0 flex flex-col justify-end bg-white p-6 opacity-100 transition-opacity duration-500 ease-out lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 motion-reduce:transition-none max-lg:bg-gradient-to-t max-lg:from-black/85 max-lg:via-black/35 max-lg:to-transparent">
+                  <div className="absolute inset-0 flex flex-col justify-end bg-white p-6 opacity-100 transition-opacity duration-500 ease-out lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 motion-reduce:transition-none max-lg:bg-linear-to-t max-lg:from-black/85 max-lg:via-black/35 max-lg:to-transparent">
                     <h2 className="max-w-81 text-xl font-semibold leading-120 text-rich-black max-lg:text-white">
                       {featuredPost.title}
                     </h2>
