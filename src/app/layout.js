@@ -73,7 +73,7 @@ export const metadata = {
       "Over 100 five star reviews from customers who transformed their sofas, chairs, and spaces with DKS Upholstery.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "DKS Upholstery: before and after sofa reupholstery in Singapore",
@@ -86,7 +86,7 @@ export const metadata = {
     title: "DKS Upholstery - Loved by Singapore Homes & Businesses",
     description:
       "18+ years, 4.9/5 on Google, 12-month warranty. Send a photo, get a free quote.",
-    images: ["/og-image.png"],
+    images: ["/og-image.jpg"],
   },
 
   robots: {
@@ -122,7 +122,7 @@ function JsonLd() {
         name: "DKS Upholstery Pte Ltd",
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
-        image: `${SITE_URL}/og-image.png`,
+        image: `${SITE_URL}/og-image.jpg`,
         description:
           "Upholstery and reupholstery for sofas, dining chairs, cushions, beds, built-ins and commercial projects in Singapore.",
         foundingDate: "2007",
