@@ -113,13 +113,13 @@ const Upholstery = () => {
                 />
               </h1>
 
-              <h2
+              <h1
                 data-up-title
                 className="text-3xl sm:text-4xl xl:text-5xl font-semibold leading-121 mt-4"
               >
                 <span className="text-custom-green">Upholstery Services </span>
                 Trusted Across Singapore
-              </h2>
+              </h1>
 
               <p
                 data-up-copy

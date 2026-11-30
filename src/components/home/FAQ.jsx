@@ -124,7 +124,7 @@ const Questions = () => {
       <div className="container max-w-285 w-full mx-auto">
         <div className="row w-full flex flex-col min-[992px]:flex-row gap-[clamp(24px,3.5vw,40px)] justify-center min-[992]:items-start items-center">
           <div className="right max-w-108.75 w-full">
-            <h1
+            <h2
               data-faq-title
               className="text-black font-semibold text-[clamp(28px,4vw,48px)] leading-121 min-[992px]:text-left text-center"
             >
@@ -132,7 +132,7 @@ const Questions = () => {
               <span className="text-custom-green">
                 {homepageCopy.faq.headingAccent}
               </span>
-            </h1>
+            </h2>
           </div>
 
           <div className="left max-w-166.25 w-full flex flex-col gap-[clamp(12px,1.5vw,20px)]">
