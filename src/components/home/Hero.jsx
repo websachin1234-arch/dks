@@ -91,19 +91,21 @@ const Upholstery = () => {
     <>
       <section
         ref={sectionRef}
-        className="xl:min-h-215.25 bg-cover bg-center bg-no-repeat pb-10 lg:pb-0"
+        className="xl:min-h-215.25 bg-cover bg-center bg-no-repeat pb-10 lg:pb-0 px-4"
         style={{
           backgroundImage: `url(${"/assets/images/png/Hero-section.png"})`,
         }}
       >
-        <div className="flex flex-col lg:flex-row items-center lg:items-start max-w-285 mx-auto px-4 sm:px-6 xl:px-0 gap-10 lg:gap-12 xl:gap-55.25">
+        <div className="flex flex-col lg:flex-row items-center lg:items-start max-w-285 mx-auto gap-10 lg:gap-12 xl:gap-55.25">
           <div className="pt-28 sm:pt-36 lg:pt-40 xl:pt-50.25 w-full lg:w-auto">
             <div className="max-w-107.75 mx-auto lg:mx-0 text-center lg:text-left">
-              <h1
-                data-up-badge
-                className="text-base font-medium leading-120 flex flex-col gap-1.5 items-center lg:items-start"
-              >
-                Highly Rated on Google
+              <div className="max-w-48.5 w-full  flex flex-col gap-1.5 items-center lg:items-start">
+                <p
+                  data-up-badge
+                  className="text-base font-medium leading-120 text-rich-black"
+                >
+                  Highly Rated on Google
+                </p>
                 <Image
                   src={"/assets/images/svg/google.svg"}
                   width="194"
@@ -111,7 +113,7 @@ const Upholstery = () => {
                   alt="google"
                   className="w-36 sm:w-48.5 h-auto"
                 />
-              </h1>
+              </div>
 
               <h1
                 data-up-title
@@ -175,7 +177,7 @@ const Upholstery = () => {
         </div>
       </section>
 
-      <div className="px-4 lg:px-0">
+      <div className="px-4 lg:px-0 w-full">
         <QuoteForm />
       </div>
     </>

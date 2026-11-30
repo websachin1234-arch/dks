@@ -269,11 +269,11 @@ export default function QuoteForm() {
       ref={form}
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white py-6 px-5 sm:py-8 sm:px-8 lg:py-10 lg:px-12.5 rounded-2xl w-full max-w-282.25 mx-auto shadow-[0px_4px_25px_0px_#0101011A] mt-6 lg:mt-0 lg:-mt-16 xl:-mt-24 2xl:-mt-29 relative z-10"
+      className="bg-white xl:h-58 h-auto py-6 px-5 sm:py-8 sm:px-8 lg:py-10 lg:px-12.5 rounded-2xl w-full max-w-282.25 mx-auto shadow-[0px_4px_25px_0px_#0101011A] mt-6 lg:mt-0 lg:-mt-16 xl:-mt-24 2xl:-mt-29 relative z-10"
     >
       <div className="flex flex-col lg:flex-row gap-4 lg:gap-5">
         <div data-qf-field className="w-full lg:w-1/3">
-          <label className="font-semibold flex gap-1.5 items-center text-sm sm:text-base">
+          <label className="font-medium flex gap-1.5 items-center text-sm leading-163 text-rich-black">
             <Image src={assets.name} alt="" height="18" width="18" />
             {copy.nameLabel}
           </label>
@@ -283,7 +283,7 @@ export default function QuoteForm() {
             name="user_name"
             placeholder={copy.namePlaceholder}
             onChange={() => clearError("name")}
-            className={`w-full mt-2 px-4 py-3 border rounded-full text-sm placeholder:text-dark-gray outline-custom-green ${
+            className={`w-full mt-1.5 px-4 py-3 border h-12.5 placeholder:font-medium font-medium rounded-full text-sm placeholder:text-dark-gray outline-custom-green ${
               errors.name ? "border-red-500" : "border-[#DCDCDC]"
             }`}
           />
@@ -293,7 +293,7 @@ export default function QuoteForm() {
         </div>
 
         <div data-qf-field className="w-full lg:w-1/3">
-          <label className="font-semibold flex gap-1.5 items-center text-sm sm:text-base">
+          <label className="font-medium flex gap-1.5 items-center text-sm leading-163 text-rich-black">
             <Image src={assets.contact} alt="" height="18" width="18" />
             {copy.contactLabel}
           </label>
@@ -308,7 +308,7 @@ export default function QuoteForm() {
               e.target.value = e.target.value.replace(/\D/g, "");
               clearError("contact");
             }}
-            className={`w-full mt-2 px-4 py-3 border rounded-full text-sm placeholder:text-dark-gray outline-custom-green ${
+            className={`w-full mt-1.5 px-4 py-3 border h-12.5 rounded-full text-sm placeholder:font-medium font-medium placeholder:text-dark-gray outline-custom-green ${
               errors.contact ? "border-red-500" : "border-[#DCDCDC]"
             }`}
           />
@@ -321,7 +321,7 @@ export default function QuoteForm() {
         </div>
 
         <div data-qf-field className="w-full lg:w-1/3">
-          <label className="font-semibold flex gap-1.5 items-center text-sm sm:text-base">
+          <label className="font-medium flex gap-1.5 items-center text-sm leading-163 text-rich-black">
             <Image src={assets.upload} alt="" height="18" width="18" />
             {copy.uploadLabel}
           </label>
@@ -333,7 +333,7 @@ export default function QuoteForm() {
             onDragLeave={onDragLeave}
             onDrop={onDrop}
             onClick={() => !file && fileInputRef.current?.click()}
-            className={`flex items-center gap-2 w-full mt-2 px-4 py-2.5 border border-dashed rounded-full text-sm text-dark-gray transition-colors ${
+            className={`flex items-center gap-2 w-full h-12.5 mt-1.5 px-4 py-2.5 border border-dashed rounded-full text-sm text-dark-gray transition-colors ${
               dragging
                 ? "border-custom-green bg-green-50"
                 : errors.photo
@@ -366,7 +366,7 @@ export default function QuoteForm() {
             ) : (
               <>
                 <Image src={assets.photo} alt="" height="20" width="20" />
-                <span className="truncate">
+                <span className="truncate font-medium">
                   {dragging ? "Drop image here" : copy.uploadPrompt}
                 </span>
               </>
@@ -381,7 +381,10 @@ export default function QuoteForm() {
               onChange={(e) => handleFile(e.target.files?.[0])}
             />
           </div>
-          <p data-qf-error="photo" className="text-red-500 text-xs mt-1 min-h-4">
+          <p
+            data-qf-error="photo"
+            className="text-red-500 text-xs mt-1 min-h-4"
+          >
             {errors.photo}
           </p>
         </div>
@@ -391,7 +394,7 @@ export default function QuoteForm() {
         <button
           type="submit"
           disabled={loading}
-          className="relative overflow-hidden active:scale-95 group w-full mt-4 lg:mt-6 py-3 bg-custom-green text-white font-semibold rounded-full border border-transparent transition-all duration-500 hover:border-[#B7F5D5] hover:shadow-[0_0_0_3px_rgba(183,245,213,0.12),0_8px_30px_rgba(0,0,0,0.12)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          className="relative overflow-hidden active:scale-95 group w-full mt-2 py-3 bg-custom-green text-white font-semibold rounded-full border border-transparent transition-all duration-500 hover:border-[#B7F5D5] hover:shadow-[0_0_0_3px_rgba(183,245,213,0.12),0_8px_30px_rgba(0,0,0,0.12)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
         >
           <span className="relative z-10 transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">
             {loading ? copy.sendingLabel : copy.submitLabel}
