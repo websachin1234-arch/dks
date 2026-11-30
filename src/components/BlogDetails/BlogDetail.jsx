@@ -388,7 +388,7 @@ const BlogDetail = ({ post }) => {
 
         <aside
           data-toc
-          className="order-first flex flex-col gap-5.5 rounded-2xl bg-custom-white p-5 shadow-blogcard sm:p-6 lg:sticky lg:top-25 lg:order-0 lg:rounded-[20px] lg:p-8"
+          className="order-first flex flex-col gap-5.5 rounded-2xl bg-custom-white p-5 shadow-blogcard sm:p-6 lg:sticky lg:top-12.5 lg:order-0 lg:rounded-[20px] lg:p-8"
         >
           <h3 className="text-base font-semibold leading-160">
             Table of content
