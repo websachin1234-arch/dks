@@ -5,6 +5,29 @@ import Link from "next/link";
 
 import { usePathname } from "next/navigation";
 
+function DropdownChevron({ isOpen }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+      className={`shrink-0 transition-transform duration-300 ${
+        isOpen ? "rotate-180" : ""
+      }`}
+    >
+      <path
+        d="M14 9L10 13L6 9"
+        stroke="currentColor"
+        strokeWidth="1.22"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export default function Navigation() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -122,15 +145,7 @@ export default function Navigation() {
                   className="flex items-center text-nowrap gap-1 cursor-pointer transition-colors duration-300 hover:text-custom-green"
                 >
                   {link.name}
-                  <Image
-                    src="/assets/images/svg/arrow.svg"
-                    alt="arrow"
-                    width="20"
-                    height="20"
-                    className={`transition-transform duration-300 ${
-                      servicesOpen ? "rotate-180" : ""
-                    }`}
-                  />
+                  <DropdownChevron isOpen={servicesOpen} />
                 </button>
 
                 <div
@@ -247,15 +262,7 @@ export default function Navigation() {
                         className="flex items-center justify-center gap-1 py-4 text-lg cursor-pointer transition-colors duration-300 hover:text-custom-green"
                       >
                         {link.name}
-                        <Image
-                          src="/assets/images/svg/arrow.svg"
-                          alt="arrow"
-                          width="20"
-                          height="20"
-                          className={`transition-transform duration-300 ${
-                            mobileServicesOpen ? "rotate-180" : ""
-                          }`}
-                        />
+                        <DropdownChevron isOpen={mobileServicesOpen} />
                       </button>
 
                       <div
