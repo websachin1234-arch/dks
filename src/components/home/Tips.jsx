@@ -114,7 +114,7 @@ export default function Tips() {
     <section ref={sectionRef} className="w-full bg-white text-[#111111]">
       <div className="mx-auto flex min-h-139.5 max-w-295  flex-col pb-20 px-5 lg:pb-35">
         <div className="w-full">
-          <div className="mb-14 flex flex-col gap-5 md:flex-row md:items-start justify-between">
+          <div className="mb-12.5 flex flex-col gap-5 md:flex-row md:items-start justify-between">
             <div>
               <h2
                 data-tip-title
