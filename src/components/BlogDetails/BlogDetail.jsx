@@ -339,7 +339,7 @@ const BlogDetail = ({ post }) => {
               {s.image && (
                 <div
                   data-s-media
-                  className="relative mx-auto aspect-700/464 w-[90%] max-w-[560px] overflow-hidden rounded-xl bg-neutral-200 sm:rounded-2xl md:mx-0 md:w-full md:max-w-none"
+                  className="relative mx-auto aspect-700/464 w-[90%] max-w-140 overflow-hidden rounded-xl bg-neutral-200 sm:rounded-2xl md:mx-0 md:w-full md:max-w-none"
                 >
                   <Image
                     src={s.image}
