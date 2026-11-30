@@ -299,7 +299,7 @@ const BlogDetail = ({ post }) => {
 
         <div
           data-hero-media
-          className="relative h-55 w-full overflow-hidden bg-neutral-200 sm:h-90 lg:h-140 xl:h-181"
+          className="relative h-[clamp(180px,56.25vw,360px)] w-full overflow-hidden bg-neutral-200 md:h-90 lg:h-140 xl:h-181"
         >
           <div data-hero-parallax className="absolute inset-0 lg:inset-y-[-8%]">
             {active.image && (
@@ -339,13 +339,13 @@ const BlogDetail = ({ post }) => {
               {s.image && (
                 <div
                   data-s-media
-                  className="relative aspect-700/464 w-full overflow-hidden rounded-xl bg-neutral-200 sm:rounded-2xl"
+                  className="relative mx-auto aspect-700/464 w-[90%] max-w-[560px] overflow-hidden rounded-xl bg-neutral-200 sm:rounded-2xl md:mx-0 md:w-full md:max-w-none"
                 >
                   <Image
                     src={s.image}
                     alt={s.title}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 700px"
+                    sizes="(max-width: 639px) 90vw, (max-width: 767px) 560px, (max-width: 1023px) calc(100vw - 40px), 700px"
                     className="object-cover"
                   />
                 </div>
