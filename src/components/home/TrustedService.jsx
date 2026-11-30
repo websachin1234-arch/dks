@@ -98,12 +98,12 @@ const TrustedService = () => {
       ref={sectionRef}
       className="min-h-fit lg:pb-35 lg:pt-20 md:py-20 py-15 w-full overflow-hidden"
     >
-      <h1
+      <h3
         data-trust-title
         className="text-center font-semibold italic leading-160 text-[clamp(16px,2vw,20px)] text-custom-gray px-4"
       >
         {homepageCopy.trustedServices.heading}
-      </h1>
+      </h3>
 
       <div
         data-trust-marquee
