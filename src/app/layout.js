@@ -19,7 +19,7 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
 });
 
-const SITE_URL = "https://www.dksupholstery.sg";
+const SITE_URL = "https://dks-navy.vercel.app/";
 const SITE_NAME = "DKS Upholstery";
 
 export const viewport = {
