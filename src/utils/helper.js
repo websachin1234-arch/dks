@@ -297,10 +297,16 @@ export const BLOG_DATA = [
   {
     slug: "best-upholstery-fabrics-2025",
     title: "Best Upholstery Fabrics 2025",
-    highlight: "Fabrics 2025",
     des:
       "Explore the top trending and durable fabrics for sofas and chairs in 2025.",
     thumbnail: "/assets/images/webp/men-working.webp",
+  },
+];
+
+export const BLOG_DETAILS = [
+  {
+    slug: "best-upholstery-fabrics-2025",
+    highlight: "Fabrics 2025",
     image: "/assets/images/webp/blog-banner.webp",
 
     sections: [
@@ -372,9 +378,21 @@ export const BLOG_DATA = [
   },
 ];
 
+export const getBlogPostBySlug = (slug) => {
+  const summary = BLOG_DATA.find((post) => post.slug === slug);
+  const details = BLOG_DETAILS.find((post) => post.slug === slug);
+
+  if (!summary || !details) return undefined;
+  return { ...summary, ...details };
+};
 
 
 
+
+export const tosPageCopy = {
+  heading: "Terms of Service",
+  effectiveDate: "Effective Date: October 2025",
+};
 
 export const tosData = [
   {

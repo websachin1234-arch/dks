@@ -4,7 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { tosData } from "@/utils/helper";
+import { tosData, tosPageCopy } from "@/utils/helper";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -144,11 +144,13 @@ const TOS = () => {
           <div className="max-w-207.5 w-full">
             <h1 className="text-rich-black text-[clamp(28px,4vw,48px)] font-semibold leading-121">
               <span className="block overflow-hidden">
-                <span className="tos-hero-line block">Terms of Service</span>
+                <span className="tos-hero-line block">
+                  {tosPageCopy.heading}
+                </span>
               </span>
             </h1>
             <p className="tos-date mt-3 md:mt-4 text-base text-dark-gray leading-163 font-normal">
-              Effective Date: October 2025
+              {tosPageCopy.effectiveDate}
             </p>
           </div>
 

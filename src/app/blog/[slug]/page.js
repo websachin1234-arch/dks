@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import BlogDetail from "@/components/BlogDetails/BlogDetail";
-import { BLOG_DATA } from "@/utils/helper";
+import { BLOG_DATA, getBlogPostBySlug } from "@/utils/helper";
 
 export function generateStaticParams() {
   return BLOG_DATA.map(({ slug }) => ({ slug }));
@@ -8,7 +8,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = BLOG_DATA.find((item) => item.slug === slug);
+  const post = getBlogPostBySlug(slug);
   if (!post) return {};
   return {
     title: `${post.title} | DKS Upholstery`,
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogDetailPage({ params }) {
   const { slug } = await params;
-  const post = BLOG_DATA.find((item) => item.slug === slug);
+  const post = getBlogPostBySlug(slug);
   if (!post) notFound();
 
   return <BlogDetail post={post} />;
