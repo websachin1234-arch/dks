@@ -265,15 +265,18 @@ export default function QuoteForm() {
   };
 
   return (
+    // Figma: 1129 x 232, radius 32, padding 40 / 49, overlaps the hero by 116px at 1440.
+    // The overlap comes from --qf-overlap, set by the hero wrapper (Upholstery.jsx)
+    // and scaled per breakpoint; it falls back to 0 if the form is used elsewhere.
     <form
       ref={form}
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white xl:h-58 h-auto py-6 px-5 sm:py-8 sm:px-8 lg:py-10 lg:px-12.5 rounded-2xl w-full max-w-282.25 mx-auto shadow-[0px_4px_25px_0px_#0101011A] mt-6 lg:mt-0 lg:-mt-16 xl:-mt-24 2xl:-mt-29 relative z-10"
+      className="relative z-10 mx-auto -mt-(--qf-overlap,0px) w-full max-w-282.25 rounded-4xl bg-custom-white px-5 py-6 shadow-[0px_4px_25px_0px_#0101011A] sm:px-8 sm:py-8 lg:px-12.25 lg:py-10"
     >
       <div className="flex flex-col lg:flex-row gap-4 lg:gap-5">
         <div data-qf-field className="w-full lg:w-1/3">
-          <label className="font-medium flex gap-1.5 items-center text-sm leading-163 text-rich-black">
+          <label className="font-medium flex gap-1.5 items-center text-sm leading-160 text-rich-black">
             <Image src={assets.name} alt="" height="18" width="18" />
             {copy.nameLabel}
           </label>
@@ -283,17 +286,20 @@ export default function QuoteForm() {
             name="user_name"
             placeholder={copy.namePlaceholder}
             onChange={() => clearError("name")}
-            className={`w-full mt-1.5 px-4 py-3 border h-12.5 placeholder:font-medium font-medium rounded-full text-sm placeholder:text-dark-gray outline-custom-green ${
-              errors.name ? "border-red-500" : "border-[#DCDCDC]"
+            className={`w-full mt-1.5 px-4 py-3 border h-12.5 placeholder:font-medium font-medium rounded-full text-xs placeholder:text-dark-gray outline-custom-green ${
+              errors.name ? "border-red-500" : "border-[rgba(1,1,1,0.12)]"
             }`}
           />
-          <p data-qf-error="name" className="text-red-500 text-xs mt-1 min-h-4">
+          <p
+            data-qf-error="name"
+            className="text-red-500 text-xs leading-4 mt-1 min-h-4"
+          >
             {errors.name}
           </p>
         </div>
 
         <div data-qf-field className="w-full lg:w-1/3">
-          <label className="font-medium flex gap-1.5 items-center text-sm leading-163 text-rich-black">
+          <label className="font-medium flex gap-1.5 items-center text-sm leading-160 text-rich-black">
             <Image src={assets.contact} alt="" height="18" width="18" />
             {copy.contactLabel}
           </label>
@@ -308,20 +314,20 @@ export default function QuoteForm() {
               e.target.value = e.target.value.replace(/\D/g, "");
               clearError("contact");
             }}
-            className={`w-full mt-1.5 px-4 py-3 border h-12.5 rounded-full text-sm placeholder:font-medium font-medium placeholder:text-dark-gray outline-custom-green ${
-              errors.contact ? "border-red-500" : "border-[#DCDCDC]"
+            className={`w-full mt-1.5 px-4 py-3 border h-12.5 rounded-full text-xs placeholder:font-medium font-medium placeholder:text-dark-gray outline-custom-green ${
+              errors.contact ? "border-red-500" : "border-[rgba(1,1,1,0.12)]"
             }`}
           />
           <p
             data-qf-error="contact"
-            className="text-red-500 text-xs mt-1 min-h-4"
+            className="text-red-500 text-xs leading-4 mt-1 min-h-4"
           >
             {errors.contact}
           </p>
         </div>
 
         <div data-qf-field className="w-full lg:w-1/3">
-          <label className="font-medium flex gap-1.5 items-center text-sm leading-163 text-rich-black">
+          <label className="font-medium flex gap-1.5 items-center text-sm leading-160 text-rich-black">
             <Image src={assets.upload} alt="" height="18" width="18" />
             {copy.uploadLabel}
           </label>
@@ -333,12 +339,12 @@ export default function QuoteForm() {
             onDragLeave={onDragLeave}
             onDrop={onDrop}
             onClick={() => !file && fileInputRef.current?.click()}
-            className={`flex items-center gap-2 w-full h-12.5 mt-1.5 px-4 py-2.5 border border-dashed rounded-full text-sm text-dark-gray transition-colors ${
+            className={`flex items-center gap-2 w-full h-12.5 mt-1.5 px-4 py-2.5 border border-dashed rounded-full text-xs text-dark-gray transition-colors ${
               dragging
                 ? "border-custom-green bg-green-50"
                 : errors.photo
                   ? "border-red-500"
-                  : "border-[#DCDCDC]"
+                  : "border-[rgba(1,1,1,0.12)]"
             } ${file ? "" : "cursor-pointer"}`}
           >
             {preview ? (
@@ -383,18 +389,19 @@ export default function QuoteForm() {
           </div>
           <p
             data-qf-error="photo"
-            className="text-red-500 text-xs mt-1 min-h-4"
+            className="text-red-500 text-xs leading-4 mt-1 min-h-4"
           >
             {errors.photo}
           </p>
         </div>
       </div>
 
-      <div data-qf-submit>
+      {/* error slot (4 + 16) + mt-1 (4) = the 24px gap between inputs and button in Figma */}
+      <div data-qf-submit className="mt-1">
         <button
           type="submit"
           disabled={loading}
-          className="relative overflow-hidden active:scale-95 group w-full mt-2 py-3 bg-custom-green text-white font-semibold rounded-full border border-transparent transition-all duration-500 hover:border-[#B7F5D5] hover:shadow-[0_0_0_3px_rgba(183,245,213,0.12),0_8px_30px_rgba(0,0,0,0.12)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          className="relative overflow-hidden active:scale-95 group w-full py-3 bg-custom-green text-white font-semibold leading-160 rounded-full border border-transparent transition-all duration-500 hover:border-[#B7F5D5] hover:shadow-[0_0_0_3px_rgba(183,245,213,0.12),0_8px_30px_rgba(0,0,0,0.12)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
         >
           <span className="relative z-10 transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">
             {loading ? copy.sendingLabel : copy.submitLabel}
