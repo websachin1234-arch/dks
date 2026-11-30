@@ -100,12 +100,13 @@ export default function Navigation() {
   return (
     <div className="relative">
       <div className="max-w-285 mx-auto px-4 py-3.75 flex items-center justify-between lg:justify-start lg:gap-27.75">
-        <Link href="/">
+        <Link className="max-w-52.25 w-full" href="/">
           <Image
             src="/assets/images/svg/logo.svg"
             alt="logo"
             width="193"
             height="41"
+            className="xl:h-10.25"
           />
         </Link>
 

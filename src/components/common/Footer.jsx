@@ -12,6 +12,7 @@ import {
   footerServiceGroups,
   footerSocials,
 } from "@/utils/helper";
+import Link from "next/link";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -535,8 +536,8 @@ const Footer = () => {
               ))}
             </div>
 
-            <a
-              href="#"
+            <Link
+              href="/tos"
               className="
                                 font-normal
                                 text-base
@@ -550,7 +551,7 @@ const Footer = () => {
                             "
             >
               {footerCopy.termsOfService}
-            </a>
+            </Link>
           </div>
         </div>
       </div>
