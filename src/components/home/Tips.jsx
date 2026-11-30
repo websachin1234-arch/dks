@@ -141,16 +141,16 @@ export default function Tips() {
                   href={`/blog/${featuredPost.slug}`}
                   aria-label={`Read ${featuredPost.title}`}
                   data-tip-tile
-                  className="group relative block aspect-[1.17] w-full overflow-hidden rounded-2xl transition-shadow duration-300 ease-in-out hover:shadow-blogcard focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-custom-green"
+                  className="group relative block aspect-[1.17] w-full overflow-hidden rounded-2xl transition-[transform,box-shadow] duration-300 ease-out hover:shadow-blogcard focus-visible:shadow-blogcard focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-custom-green motion-reduce:transition-none lg:motion-safe:hover:-translate-y-1 lg:motion-safe:focus-visible:-translate-y-1"
                 >
                   <Image
                     src={article.image}
                     alt={article.alt}
                     fill
                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                    className="object-cover transition-opacity duration-500 ease-out lg:group-hover:opacity-0 lg:group-focus-visible:opacity-0 motion-reduce:transition-none"
+                    className="object-cover transition-[transform,opacity] duration-500 ease-out lg:group-hover:opacity-0 lg:group-focus-visible:opacity-0 lg:motion-safe:group-hover:scale-105 lg:motion-safe:group-focus-visible:scale-105 motion-reduce:transition-none"
                   />
-                  <div className="absolute inset-0 flex flex-col justify-end bg-white p-6 opacity-100 transition-opacity duration-500 ease-out lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 motion-reduce:transition-none max-lg:bg-linear-to-t max-lg:from-black/85 max-lg:via-black/35 max-lg:to-transparent">
+                  <div className="absolute inset-0 flex flex-col justify-end bg-white p-6 opacity-100 transition-[transform,opacity] duration-500 ease-out lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 lg:motion-safe:translate-y-2 lg:motion-safe:group-hover:translate-y-0 lg:motion-safe:group-focus-visible:translate-y-0 motion-reduce:transition-none max-lg:bg-linear-to-t max-lg:from-black/85 max-lg:via-black/35 max-lg:to-transparent">
                     <h2 className="max-w-81 text-xl font-semibold leading-120 text-rich-black max-lg:text-white">
                       {featuredPost.title}
                     </h2>
