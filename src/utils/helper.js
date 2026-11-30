@@ -293,13 +293,14 @@ export const homepageCopy = {
   },
 };
 
-export const blogPosts = [
+export const BLOG_DATA = [
   {
     slug: "best-upholstery-fabrics-2025",
     title: "Best Upholstery Fabrics 2025",
     highlight: "Fabrics 2025",
-    description:
+    des:
       "Explore the top trending and durable fabrics for sofas and chairs in 2025.",
+    thumbnail: "/assets/images/webp/men-working.webp",
     image: "/assets/images/webp/blog-banner.webp",
 
     sections: [
@@ -371,10 +372,6 @@ export const blogPosts = [
   },
 ];
 
-export const getAllPosts = () => blogPosts;
-
-export const getPostBySlug = (slug) => blogPosts.find((p) => p.slug === slug);
-
 
 
 
@@ -424,3 +421,7 @@ export const tosData = [
     highlight: "DKS Upholstery Pvt Ltd",
   },
 ];
+
+
+
+// dangerHTML

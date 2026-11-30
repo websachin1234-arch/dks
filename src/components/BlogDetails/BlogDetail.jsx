@@ -35,7 +35,7 @@ const BlogDetail = ({ post }) => {
       id: "overview",
       title: post.title,
       highlight: post.highlight,
-      description: post.description,
+      description: post.des,
       image: post.image,
     },
     ...post.sections.map((s) => ({

@@ -6,7 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { blogPosts } from "@/utils/helper";
+import { BLOG_DATA } from "@/utils/helper";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -29,7 +29,7 @@ const articles = [
 
 export default function Tips() {
   const sectionRef = useRef(null);
-  const featuredPost = blogPosts[0];
+  const featuredPost = BLOG_DATA[0];
 
   useGSAP(
     () => {
@@ -155,7 +155,7 @@ export default function Tips() {
                       {featuredPost.title}
                     </h2>
                     <p className="mt-1.5 max-w-81 text-lg font-normal leading-160 text-[#555555] max-lg:text-white">
-                      {featuredPost.description}
+                      {featuredPost.des}
                     </p>
                     <span className="mt-auto inline-flex w-fit items-center gap-1 pt-6 text-base font-semibold leading-[145%] text-custom-green max-lg:text-white">
                       Learn More

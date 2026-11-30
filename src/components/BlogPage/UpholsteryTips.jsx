@@ -6,7 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { blogPosts } from "@/utils/helper";
+import { BLOG_DATA } from "@/utils/helper";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -47,7 +47,7 @@ const TipCard = ({ src, alt, post }) => (
         {post.title}
       </h2>
       <p className="mt-2 text-pretty text-[clamp(14px,1vw+10px,18px)] leading-[1.6] text-dark-gray max-lg:text-white">
-        {post.description}
+        {post.des}
       </p>
       <span className="mt-auto inline-flex items-center gap-1 pt-[clamp(24px,4vw,40px)] text-base font-medium text-custom-green max-lg:text-white">
         Learn More
@@ -69,7 +69,7 @@ const ImageTile = ({ src, alt, post }) => (
 );
 
 const PostCard = ({ post }) => (
-  <TipCard src={tileImages[0].src} alt={tileImages[0].alt} post={post} />
+  <TipCard src={post.thumbnail} alt={post.title} post={post} />
 );
 
 const UpholsteryTips = () => {
@@ -186,9 +186,9 @@ const UpholsteryTips = () => {
         </div>
 
         <div className="mt-[clamp(28px,4vw,50px)] grid w-full grid-cols-1 gap-[clamp(16px,2vw,24px)] sm:grid-cols-2 lg:grid-cols-3">
-          <ImageTile src={firstImage.src} alt={firstImage.alt} post={blogPosts[0]} />
+          <ImageTile src={firstImage.src} alt={firstImage.alt} post={BLOG_DATA[0]} />
 
-          {blogPosts.map((post) => (
+          {BLOG_DATA.map((post) => (
             <PostCard key={post.slug} post={post} />
           ))}
 
@@ -197,7 +197,7 @@ const UpholsteryTips = () => {
               key={img.src}
               src={img.src}
               alt={img.alt}
-              post={blogPosts[0]}
+              post={BLOG_DATA[0]}
             />
           ))}
         </div>

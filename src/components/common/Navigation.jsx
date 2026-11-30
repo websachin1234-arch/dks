@@ -122,18 +122,21 @@ export default function Navigation() {
 
   return (
     <div className="relative">
-      <div className="max-w-285 mx-auto px-4 py-3.75 flex items-center justify-between lg:justify-start lg:gap-4 xl:gap-27.75">
-        <Link className="w-48.25 shrink-0" href="/">
+      <div className="max-w-292 mx-auto px-4 py-3.75 flex items-center justify-between lg:justify-start lg:gap-4 xl:gap-27.75">
+        <Link
+          className="w-[min(193px,calc(100vw-72px))] shrink-0"
+          href="/"
+        >
           <Image
             src="/assets/images/svg/logo.svg"
             alt="DKS Upholstery"
             width={193}
             height={41}
-            className="block h-10.25 w-48.25"
+            className="block h-auto w-full"
           />
         </Link>
 
-        <div className="hidden lg:flex gap-8 items-center max-w-133 w-full border border-black/12 rounded-[46px] px-5 py-2 text-base font-normal leading-160">
+        <div className="hidden lg:flex gap-[clamp(12px,2vw,32px)] items-center max-w-133 w-full border border-black/12 rounded-[46px] px-5 py-2 text-base font-normal leading-160">
           {navLinks.map((link) =>
             link.hasArrow ? (
               <div key={link.name} ref={servicesRef} className="relative">
@@ -231,7 +234,7 @@ export default function Navigation() {
 
       <aside
         aria-hidden={!open}
-        className={`lg:hidden fixed top-0 right-0 h-dvh w-[70%] bg-white z-50 shadow-2xl overflow-y-auto transition-all duration-500 ease-in-out ${
+        className={`lg:hidden fixed top-0 right-0 h-dvh w-[min(70vw,26rem)] bg-white z-50 shadow-2xl overflow-y-auto transition-all duration-500 ease-in-out ${
           open ? "translate-x-0 visible" : "translate-x-full invisible"
         }`}
       >
