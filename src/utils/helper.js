@@ -48,53 +48,53 @@ export const testimonials = [
 
 export const faqItems = [
   {
-    question: "How much does reupholstery cost in Singapore?",
+    question: "Q1. How much does reupholstery cost in Singapore?",
     answer:
       "A dining chair with a seat cushion typically starts from $75 per chair, while a fixed cushion 3 seater sofa starts from $1380. Prices vary depending on size, design, and material (fabric, leather, or foam). The best way to get an accurate quote is to send us a photo of your furniture.",
   },
   {
-    question: "How long does the upholstery process take?",
+    question: "Q2. How long does the upholstery process take?",
     answer:
       "Most projects take around two to four weeks after materials are confirmed. Timing may vary based on the item, fabric availability, and the size of the project.",
   },
   {
-    question: "Do you provide pickup and delivery?",
+    question: "Q3. Do you provide pickup and delivery?",
     answer:
       "Yes. Pickup and delivery can be arranged within Singapore. Contact us with your location and furniture details so we can confirm availability and pricing.",
   },
   {
-    question: "What types of materials do you offer?",
+    question: "Q4. What types of materials do you offer?",
     answer:
       "We work with a range of upholstery fabrics and leathers, along with replacement foam and other support materials. We can recommend an option based on use, comfort, and maintenance.",
   },
   {
-    question: "Do you offer a warranty?",
+    question: "Q5. Do you offer a warranty?",
     answer:
       "Yes. Warranty terms depend on the service and materials used. Your quotation and service details will explain the applicable coverage.",
   },
   {
-    question: "Why is the warranty only 12 months?",
+    question: "Q6. Why is the warranty only 12 months?",
     answer:
       "A 12-month workmanship warranty reflects normal wear and the working life of upholstery components. Fabric, leather, misuse, and accidental damage are handled according to the specific terms provided.",
   },
   {
     question:
-      "Why does reupholstery cost almost the same as buying a new sofa?",
+      "Q7. Why does reupholstery cost almost the same as buying a new sofa?",
     answer:
       "Quality reupholstery includes removal of old materials, frame repairs, new foam, handwork, fabric, and finishing. It preserves a well-made or sentimental frame that may be more durable than a low-cost replacement.",
   },
   {
-    question: "Can I supply my own fabric?",
+    question: "Q8. Can I supply my own fabric?",
     answer:
       "We can discuss customer-supplied fabric on a project basis. The fabric must suit the furniture and be sufficient for the work, and some materials may not be suitable for reupholstery.",
   },
   {
-    question: "How should I care for my newly upholstered furniture?",
+    question: "Q9. How should I care for my newly upholstered furniture?",
     answer:
       "Vacuum regularly with a soft brush, clean spills promptly with a fabric-appropriate method, and avoid prolonged direct sunlight. Follow the care instructions supplied with your chosen material.",
   },
   {
-    question: "Do you provide a quotation before work begins?",
+    question: "Q10. Do you provide a warranty?",
     answer:
       "Yes. Send clear photos and measurements of your furniture through our contact channels for an initial estimate. A final quotation is confirmed after reviewing the item and requirements.",
   },

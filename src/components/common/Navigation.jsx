@@ -162,7 +162,7 @@ export default function Navigation() {
                 className={`flex items-center text-nowrap gap-1 transition-colors duration-300 hover:text-custom-green ${
                   pathname === link.href
                     ? "text-custom-green font-semibold"
-                    : ""
+                    : "text-rich-black"
                 }`}
               >
                 {link.name}
