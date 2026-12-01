@@ -247,11 +247,10 @@ const Upholstery = () => {
 
           <div className="pt-28 sm:pt-36 lg:pt-40 xl:pt-50.25 w-full lg:w-auto">
             <div className="relative max-w-137.5 lg:max-w-107.75 flex flex-col lg:items-start items-center mx-auto lg:mx-0 text-center lg:text-left">
-             
               <div
                 data-up-star
                 aria-hidden
-                className="pointer-events-none absolute top-0 left-[calc(100%+37px)] hidden xl:block"
+                className="pointer-events-none absolute top-0 left-[calc(100%+37px)] hidden xl:block min-w-15.5"
               >
                 <Image
                   src="/assets/images/svg/hero-star-circle.svg"
