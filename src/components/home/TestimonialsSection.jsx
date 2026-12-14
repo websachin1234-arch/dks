@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import { Navigation, Autoplay } from "swiper/modules";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -17,10 +17,28 @@ import "swiper/css/pagination";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const MOTION_OK = "(prefers-reduced-motion: no-preference)";
+const LOOP_COPIES = 3;
+const INITIAL_SLIDE = 1;
+
+const slides = Array.from({ length: LOOP_COPIES }, (_, copyIndex) =>
+  testimonials.map((testimonial) => ({
+    ...testimonial,
+    slideKey: `${testimonial.id}-${copyIndex}`,
+  })),
+).flat();
 
 export default function TestimonialsSection() {
   const copy = homepageCopy.testimonials;
   const sectionRef = useRef(null);
+  const swiperRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(INITIAL_SLIDE);
+
+  const goToTestimonial = (index) => {
+    const swiper = swiperRef.current;
+    if (!swiper) return;
+    const current = swiper.realIndex;
+    swiper.slideToLoop(current - (current % testimonials.length) + index);
+  };
 
   useGSAP(
     () => {
@@ -86,7 +104,7 @@ export default function TestimonialsSection() {
       className="reviews-section relative w-full overflow-hidden bg-white"
       aria-labelledby="loved-heading"
     >
-      <div className="relative z-10 w-full">
+      <div className="relative z-10 w-full max-w-391 mx-auto">
         <div className="max-w-285 mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-start justify-between gap-6 lg:gap-8 xl:gap-40 mb-6 sm:mb-8 lg:mb-12.5 max-lg:max-w-105 max-lg:w-full max-lg:text-center mx-auto">
             <h2
@@ -112,10 +130,10 @@ export default function TestimonialsSection() {
           <div className="relative w-full">
             <div className="w-full overflow-hidden">
               <Swiper
-                modules={[Navigation, Pagination, Autoplay]}
+                modules={[Navigation, Autoplay]}
                 loop
                 centeredSlides
-                initialSlide={1}
+                initialSlide={INITIAL_SLIDE}
                 slidesPerView="auto"
                 spaceBetween={20}
                 breakpoints={{
@@ -136,15 +154,20 @@ export default function TestimonialsSection() {
                   nextEl: ".review-nav-next",
                   prevEl: ".review-nav-prev",
                 }}
-                pagination={{
-                  el: ".reviews-pagination",
-                  clickable: true,
+                onSwiper={(swiper) => {
+                  swiperRef.current = swiper;
+                }}
+                onSlideChange={(swiper) => {
+                  setActiveIndex(swiper.realIndex % testimonials.length);
                 }}
                 className="reviews-swiper"
                 aria-label={copy.sliderLabel}
               >
-                {testimonials.map((testimonial) => (
-                  <SwiperSlide key={testimonial.id} className="testimonial-slide">
+                {slides.map((testimonial) => (
+                  <SwiperSlide
+                    key={testimonial.slideKey}
+                    className="testimonial-slide"
+                  >
                     <article className="testimonial-card">
                       <div className="flex flex-col gap-5 sm:gap-6">
                         <div className="w-[25.2px] h-[17.1px] relative shrink-0">
@@ -175,6 +198,7 @@ export default function TestimonialsSection() {
                               alt={testimonial.name}
                               width={60}
                               height={60}
+                              loading="eager"
                               className="w-full h-full object-cover"
                             />
                           </div>
@@ -244,9 +268,24 @@ export default function TestimonialsSection() {
           </div>
 
           <div
-            className="reviews-pagination"
+            className="reviews-pagination swiper-pagination swiper-pagination-clickable swiper-pagination-bullets swiper-pagination-horizontal"
             aria-label={copy.paginationLabel}
-          />
+          >
+            {testimonials.map((testimonial, index) => (
+              <button
+                key={testimonial.id}
+                type="button"
+                className={`swiper-pagination-bullet ${
+                  index === activeIndex
+                    ? "swiper-pagination-bullet-active"
+                    : ""
+                }`}
+                aria-label={`${copy.paginationLabel} ${index + 1}`}
+                aria-current={index === activeIndex}
+                onClick={() => goToTestimonial(index)}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

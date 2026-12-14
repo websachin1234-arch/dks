@@ -79,6 +79,9 @@ body {
     transform 0.3s ease,
     opacity 0.3s ease;
 }
+.swiper {
+  padding-bottom: 20px !important;
+}
 
 @media (min-width: 1024px) {
   .testimonial-slide {
@@ -128,18 +131,24 @@ body {
   color: #010101;
 }
 
-.reviews-pagination {
+.reviews-section .reviews-pagination {
+  position: static;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  margin-top: 32px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 16px;
 }
 
 .reviews-pagination .swiper-pagination-bullet {
+  flex-shrink: 0;
   width: 13.5px;
   height: 13.5px;
   margin: 0 !important;
+  padding: 0;
+  border: 0;
   background: #20ae19 !important;
   opacity: 0.16 !important;
   border-radius: 50%;

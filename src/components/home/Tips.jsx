@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -30,6 +30,31 @@ const articles = [
 export default function Tips() {
   const sectionRef = useRef(null);
   const featuredPost = BLOG_DATA[0];
+  // Card opened by tap (touch screens only)
+  const [activeIndex, setActiveIndex] = useState(null);
+
+  // Tapping outside the cards closes the open one
+  useEffect(() => {
+    if (activeIndex === null) return;
+
+    const handleOutside = (e) => {
+      if (!e.target.closest("[data-tip-tile]")) setActiveIndex(null);
+    };
+
+    document.addEventListener("pointerdown", handleOutside);
+    return () => document.removeEventListener("pointerdown", handleOutside);
+  }, [activeIndex]);
+
+  // Touch: first tap shows the text, second tap opens the blog
+  const handleTileClick = (e, index) => {
+    const isTouch = window.matchMedia("(hover: none)").matches;
+    const isKeyboard = e.detail === 0;
+
+    if (!isTouch || isKeyboard || activeIndex === index) return;
+
+    e.preventDefault();
+    setActiveIndex(index);
+  };
 
   useGSAP(
     () => {
@@ -134,62 +159,75 @@ export default function Tips() {
           </div>
 
           <div className="flex flex-wrap justify-center gap-6 lg:grid lg:grid-cols-3">
-            {articles.map((article, index) => (
-              <div
-                key={`${article.image}-${index}`}
-                data-tip-tile
-                className="w-full max-w-91 sm:w-[calc(50%-0.75rem)] lg:w-auto lg:max-w-none"
-              >
-                <Link
-                  href={`/blog/${featuredPost.slug}`}
-                  aria-label={`Read ${featuredPost.title}`}
-                  className="group relative block h-77.75 w-full overflow-hidden rounded-2xl transition-[transform,box-shadow] duration-300 ease-out hover:shadow-blogcard focus-visible:shadow-blogcard focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-custom-green motion-safe:active:scale-[0.98] [@media(hover:hover)]:motion-safe:hover:-translate-y-1 motion-reduce:transition-none"
-                >
-                  <Image
-                    src={article.image}
-                    alt={article.alt}
-                    fill
-                    sizes="(max-width: 639px) 364px, (max-width: 1023px) 50vw, 364px"
-                    className="object-cover transition-[transform,opacity] duration-500 ease-out [@media(hover:hover)]:group-hover:opacity-0 [@media(hover:hover)]:group-focus-visible:opacity-0 [@media(hover:hover)]:motion-safe:group-hover:scale-105 motion-reduce:transition-none"
-                  />
+            {articles.map((article, index) => {
+              const isActive = activeIndex === index;
 
-                  <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/90 via-black/55 via-40% to-transparent to-75% p-5 transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none [@media(hover:hover)]:bg-white [@media(hover:hover)]:bg-none [@media(hover:hover)]:p-6 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100">
-                    <h3 className="text-lg font-semibold leading-120 text-white [@media(hover:hover)]:text-xl [@media(hover:hover)]:text-rich-black">
-                      {featuredPost.title}
-                    </h3>
-                    <p className="mt-1.5 line-clamp-2 text-sm leading-160 text-white/85 [@media(hover:hover)]:line-clamp-4 [@media(hover:hover)]:text-base [@media(hover:hover)]:text-[#555555]">
-                      {featuredPost.des}
-                    </p>
-                    <span className="mt-3 inline-flex w-fit items-center gap-1 text-sm font-semibold text-white [@media(hover:hover)]:mt-auto [@media(hover:hover)]:pt-6 [@media(hover:hover)]:text-base [@media(hover:hover)]:text-custom-green">
-                      Learn More
-                      <Image
-                        src="/assets/images/svg/green-arrow.svg"
-                        alt=""
-                        width={20}
-                        height={20}
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </div>
-                </Link>
-              </div>
-            ))}
+              return (
+                <div
+                  key={`${article.image}-${index}`}
+                  data-tip-tile
+                  className="w-full max-w-91 sm:w-[calc(50%-0.75rem)] lg:w-auto lg:max-w-none"
+                >
+                  <Link
+                    href={`/blog/${featuredPost.slug}`}
+                    aria-label={`Read ${featuredPost.title}`}
+                    onClick={(e) => handleTileClick(e, index)}
+                    className="group relative block h-77.75 w-full overflow-hidden rounded-2xl transition-[translate,scale,box-shadow] duration-300 ease-out hover:shadow-blogcard focus-visible:shadow-blogcard focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-custom-green motion-safe:hover:-translate-y-1 motion-safe:active:scale-[0.98] motion-reduce:transition-none"
+                  >
+                    <Image
+                      src={article.image}
+                      alt={article.alt}
+                      fill
+                      sizes="(max-width: 639px) 364px, (max-width: 1023px) 50vw, 364px"
+                      className={`object-cover transition-[scale,opacity] duration-500 ease-out motion-reduce:transition-none ${
+                        isActive
+                          ? "opacity-0"
+                          : "group-hover:opacity-0 group-focus-visible:opacity-0 motion-safe:group-hover:scale-105"
+                      }`}
+                    />
+
+                    <div
+                      className={`absolute inset-0 flex flex-col justify-end bg-white p-6 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+                        isActive
+                          ? "opacity-100"
+                          : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+                      }`}
+                    >
+                      <h3 className="text-xl font-semibold leading-120 text-rich-black">
+                        {featuredPost.title}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-4 text-base leading-160 text-[#555555]">
+                        {featuredPost.des}
+                      </p>
+                      <span className="mt-auto inline-flex w-fit items-center gap-1 pt-6 text-base font-semibold text-custom-green">
+                        Learn More
+                        <Image
+                          src="/assets/images/svg/green-arrow.svg"
+                          alt=""
+                          width={20}
+                          height={20}
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </div>
+                  </Link>
+                </div>
+              );
+            })}
           </div>
 
           <div data-tip-cta className="mt-7.5 flex justify-center">
-            <Link href="/blog">
-              <button
-                type="button"
-                className="relative overflow-hidden active:scale-95 group rounded-full bg-[#19AE1A] px-7 py-3 text-base leading-160 font-semibold text-white border border-transparent cursor-pointer transition-all duration-500 hover:border-[#B7F5D5] hover:shadow-[0_0_0_3px_rgba(183,245,213,0.12),0_8px_30px_rgba(0,0,0,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-custom-green"
-              >
-                <span className="relative z-10 transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">
-                  Show More
-                </span>
+            <Link
+              href="/blog"
+              className="relative inline-block overflow-hidden active:scale-95 group rounded-full bg-[#19AE1A] px-7 py-3 text-base leading-160 font-semibold text-white border border-transparent cursor-pointer transition-all duration-500 hover:border-[#B7F5D5] hover:shadow-[0_0_0_3px_rgba(183,245,213,0.12),0_8px_30px_rgba(0,0,0,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-custom-green"
+            >
+              <span className="relative z-10 transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">
+                Show More
+              </span>
 
-                <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(190,255,220,0.4),transparent_75%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
+              <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(190,255,220,0.4),transparent_75%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
 
-                <span className="absolute inset-y-0 left-[-80%] w-1/2 skew-x-[-25deg] bg-linear-to-r from-transparent via-white/30 to-transparent group-hover:left-[140%] transition-all duration-1000 ease-in-out"></span>
-              </button>
+              <span className="absolute inset-y-0 left-[-80%] w-1/2 skew-x-[-25deg] bg-linear-to-r from-transparent via-white/30 to-transparent group-hover:left-[140%] transition-all duration-1000 ease-in-out"></span>
             </Link>
           </div>
         </div>
