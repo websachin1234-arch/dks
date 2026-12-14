@@ -114,7 +114,7 @@ export default function Tips() {
     <section ref={sectionRef} className="w-full bg-white text-[#111111]">
       <div className="mx-auto flex min-h-139.5 max-w-295  flex-col pb-20 px-5 lg:pb-35">
         <div className="w-full">
-          <div className="mb-12.5 flex flex-col gap-5 md:flex-row md:items-start justify-between">
+          <div className="mb-12.5 flex flex-col gap-5 md:flex-row md:items-start items-center justify-between">
             <div>
               <h2
                 data-tip-title
@@ -126,57 +126,61 @@ export default function Tips() {
             </div>
             <p
               data-tip-copy
-              className="max-w-106.75 text-base leading-160 font-normal text-dark-gray"
+              className="md:max-w-106.75 max-w-112.75 text-base leading-160 font-normal text-dark-gray"
             >
               Refresh your sofa with the right fabrics, foam, and expert advice
               plus a breakdown of reupholstery costs in Singapore.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {articles.map((article, index) => {
-              return (
+          <div className="flex flex-wrap justify-center gap-6 lg:grid lg:grid-cols-3">
+            {articles.map((article, index) => (
+              <div
+                key={`${article.image}-${index}`}
+                data-tip-tile
+                className="w-full max-w-91 sm:w-[calc(50%-0.75rem)] lg:w-auto lg:max-w-none"
+              >
                 <Link
-                  key={`${article.image}-${index}`}
                   href={`/blog/${featuredPost.slug}`}
                   aria-label={`Read ${featuredPost.title}`}
-                  data-tip-tile
-                  className="group relative block aspect-[1.17] w-full overflow-hidden rounded-2xl transition-[transform,box-shadow] duration-300 ease-out hover:shadow-blogcard focus-visible:shadow-blogcard focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-custom-green motion-reduce:transition-none lg:motion-safe:hover:-translate-y-1 lg:motion-safe:focus-visible:-translate-y-1"
+                  className="group relative block h-77.75 w-full overflow-hidden rounded-2xl transition-[transform,box-shadow] duration-300 ease-out hover:shadow-blogcard focus-visible:shadow-blogcard focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-custom-green motion-safe:active:scale-[0.98] [@media(hover:hover)]:motion-safe:hover:-translate-y-1 motion-reduce:transition-none"
                 >
                   <Image
                     src={article.image}
                     alt={article.alt}
                     fill
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                    className="object-cover transition-[transform,opacity] duration-500 ease-out lg:group-hover:opacity-0 lg:group-focus-visible:opacity-0 lg:motion-safe:group-hover:scale-105 lg:motion-safe:group-focus-visible:scale-105 motion-reduce:transition-none"
+                    sizes="(max-width: 639px) 364px, (max-width: 1023px) 50vw, 364px"
+                    className="object-cover transition-[transform,opacity] duration-500 ease-out [@media(hover:hover)]:group-hover:opacity-0 [@media(hover:hover)]:group-focus-visible:opacity-0 [@media(hover:hover)]:motion-safe:group-hover:scale-105 motion-reduce:transition-none"
                   />
-                  <div className="absolute inset-0 flex flex-col justify-end bg-white p-6 opacity-100 transition-[transform,opacity] duration-500 ease-out lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 lg:motion-safe:translate-y-2 lg:motion-safe:group-hover:translate-y-0 lg:motion-safe:group-focus-visible:translate-y-0 motion-reduce:transition-none max-lg:bg-linear-to-t max-lg:from-black/85 max-lg:via-black/35 max-lg:to-transparent">
-                    <h2 className="max-w-81 text-xl font-semibold leading-120 text-rich-black max-lg:text-white">
+
+                  <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/90 via-black/55 via-40% to-transparent to-75% p-5 transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none [@media(hover:hover)]:bg-white [@media(hover:hover)]:bg-none [@media(hover:hover)]:p-6 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100">
+                    <h3 className="text-lg font-semibold leading-120 text-white [@media(hover:hover)]:text-xl [@media(hover:hover)]:text-rich-black">
                       {featuredPost.title}
-                    </h2>
-                    <p className="mt-1.5 max-w-81 text-lg font-normal leading-160 text-[#555555] max-lg:text-white">
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-sm leading-160 text-white/85 [@media(hover:hover)]:line-clamp-4 [@media(hover:hover)]:text-base [@media(hover:hover)]:text-[#555555]">
                       {featuredPost.des}
                     </p>
-                    <span className="mt-auto inline-flex w-fit items-center gap-1 pt-6 text-base font-semibold leading-[145%] text-custom-green max-lg:text-white">
+                    <span className="mt-3 inline-flex w-fit items-center gap-1 text-sm font-semibold text-white [@media(hover:hover)]:mt-auto [@media(hover:hover)]:pt-6 [@media(hover:hover)]:text-base [@media(hover:hover)]:text-custom-green">
                       Learn More
                       <Image
                         src="/assets/images/svg/green-arrow.svg"
                         alt=""
-                        width={24}
-                        height={24}
+                        width={20}
+                        height={20}
                         aria-hidden="true"
                       />
                     </span>
                   </div>
                 </Link>
-              );
-            })}
+              </div>
+            ))}
           </div>
+
           <div data-tip-cta className="mt-7.5 flex justify-center">
             <Link href="/blog">
               <button
                 type="button"
-                className="relative overflow-hidden active:scale-80 group rounded-full bg-[#19AE1A] px-7 py-3 text-base leading-160 font-semibold text-white border border-transparent cursor-pointer transition-all duration-500 hover:border-[#B7F5D5] hover:shadow-[0_0_0_3px_rgba(183,245,213,0.12),0_8px_30px_rgba(0,0,0,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="relative overflow-hidden active:scale-95 group rounded-full bg-[#19AE1A] px-7 py-3 text-base leading-160 font-semibold text-white border border-transparent cursor-pointer transition-all duration-500 hover:border-[#B7F5D5] hover:shadow-[0_0_0_3px_rgba(183,245,213,0.12),0_8px_30px_rgba(0,0,0,0.12)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-custom-green"
               >
                 <span className="relative z-10 transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">
                   Show More

@@ -66,7 +66,6 @@ const Upholstery = () => {
               },
               0.35,
             )
-            // Loop arrow: gets "drawn" from its tail towards the button
             .fromTo(
               "[data-up-arrow]",
               { clipPath: "inset(0% 0% 0% 100%)", opacity: 0 },
@@ -79,7 +78,6 @@ const Upholstery = () => {
               },
               "-=0.2",
             )
-            // Orange star circle: pops in (no clearProps, it keeps floating)
             .fromTo(
               "[data-up-star]",
               { scale: 0, rotation: -90, opacity: 0 },
@@ -92,7 +90,6 @@ const Upholstery = () => {
               },
               0.7,
             )
-            // Outline sparkles fade in
             .fromTo(
               "[data-up-sparkle]",
               { opacity: 0 },
@@ -100,7 +97,6 @@ const Upholstery = () => {
               0.9,
             );
 
-          // Idle loops (use different properties than the entrances so they never fight)
           gsap.to("[data-up-arrow]", {
             x: -10,
             duration: 1,
@@ -151,27 +147,22 @@ const Upholstery = () => {
   );
 
   return (
-    // --qf-overlap = how far the quote form sits over the hero.
-    // The hero adds the same amount of bottom padding, so the overlap
-    // never covers hero content. Figma value (116px) is reached at xl.
+  
     <div className="[--qf-overlap:32px] sm:[--qf-overlap:40px] lg:[--qf-overlap:96px] xl:[--qf-overlap:116px]">
       <section
         ref={sectionRef}
         className="relative overflow-hidden bg-custom-white px-4 pb-[calc(var(--qf-overlap)+32px)] xl:min-h-215.25"
       >
-        {/* Background image (10% opacity, same crop as Figma) */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-[-6.41%] h-[119.65%] bg-cover bg-center bg-no-repeat opacity-10"
           style={{ backgroundImage: "url(/assets/images/png/hero-bg.png)" }}
         />
-        {/* Soft blurred glow at the bottom */}
         <div
           aria-hidden
           className="pointer-events-none absolute left-[11.18%] top-[48%] h-[63.5%] w-[80.55%] bg-soft-ivory blur-[62px]"
         />
 
-        {/* Thin arc lines, pinned to the top-right edge like Figma */}
         <div
           aria-hidden
           className="pointer-events-none absolute -top-130 right-[-914.21px] hidden size-240 md:block"
@@ -320,7 +311,6 @@ const Upholstery = () => {
                   <span className="absolute inset-y-0 left-[-80%] w-1/2 skew-x-[-25deg] bg-linear-to-r from-transparent via-white/30 to-transparent group-hover:left-[140%] transition-all duration-1000 ease-in-out"></span>
                 </button>
 
-                {/* Hand-drawn loop arrow pointing back at the button (lg+) */}
                 <div
                   data-up-arrow
                   aria-hidden
@@ -343,7 +333,6 @@ const Upholstery = () => {
             </div>
           </div>
 
-          {/* lg:pt-25.75 = 103px, the image's top offset in Figma */}
           <div
             data-up-visual
             className="lg:pt-25.75 w-full max-w-sm sm:max-w-md lg:max-w-119.75 shrink-0"

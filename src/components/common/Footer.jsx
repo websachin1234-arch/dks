@@ -12,7 +12,6 @@ import {
   footerServiceGroups,
   footerSocials,
 } from "@/utils/helper";
-import Link from "next/link";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -354,94 +353,26 @@ const Footer = () => {
               ))}
             </div>
 
-            <div
-              className="
-                                gap-3.75
-                                flex
-                                pt-8
-                                pb-8.75
-                                border-y
-                                border-soft-black
-                                flex-wrap
-
-                                max-md:gap-3
-                                max-md:pt-6
-                                max-md:pb-6
-
-                                max-sm:gap-3
-                                max-sm:pt-5
-                                max-sm:pb-5
-                            "
-            >
+            <div className="gap-3.75 flex pt-8 pb-8.75 border-y border-soft-black flex-wrap max-md:gap-3 max-md:pt-6 max-md:pb-6 max-sm:gap-3 max-sm:pt-5 max-sm:pb-5">
               {footerGallery.map((img, index) => (
-                <div
-                  key={img}
-                  className="
-                                        overflow-hidden
-                                        shrink-0
-
-                                        max-sm:w-[calc(50%-6px)]
-                                    "
-                >
+                <div key={img} className="overflow-hidden shrink-0">
                   <Image
                     width={81}
                     height={70}
                     src={img}
                     alt={`${footerCopy.galleryAltPrefix} ${index + 1}`}
-                    className="
-                                            w-20.25
-                                            h-17.5
-                                            object-cover
-                                            block
-                                            transition-transform
-                                            duration-500
-
-                                            max-md:w-18.75
-                                            max-md:h-16.25
-
-                                            max-sm:w-full
-                                            max-sm:h-auto
-                                            max-sm:aspect-81/70
-                                        "
+                    className="object-cover block transition-transform duration-500"
                   />
                 </div>
               ))}
             </div>
 
-            <div
-              className="
-                                gap-2.5
-                                flex
-                                pt-5
-                                pb-3
-                                flex-wrap
-                                items-center
-
-                                max-md:pt-5
-                                max-md:gap-2
-
-                                max-sm:pt-4
-                                max-sm:pb-2
-
-                                transition-all
-                                duration-300
-                                hover:text-vivid-green
-                            "
-            >
+            <div className="gap-2.5 flex pt-5 pb-3 flex-wrap items-center max-md:pt-5 max-md:gap-2 max-sm:pt-4 max-sm:pb-2 transition-all duration-300 hover:text-vivid-green">
               {footerServiceGroups[0].map((item, index) => (
                 <React.Fragment key={item}>
                   <a
                     href="#"
-                    className="
-                                            font-normal
-                                            text-base
-                                            text-dark-gray
-                                            leading-163
-                                            transition-all
-                                            duration-300
-                                            hover:text-vivid-green
-                                            max-sm:text-sm
-                                        "
+                    className="font-normal text-base text-dark-gray leading-163 transition-all duration-300 hover:text-vivid-green max-sm:text-sm"
                   >
                     {item}
                   </a>
@@ -536,8 +467,8 @@ const Footer = () => {
               ))}
             </div>
 
-            <Link
-              href="/tos"
+            <a
+              href="#"
               className="
                                 font-normal
                                 text-base
@@ -551,7 +482,7 @@ const Footer = () => {
                             "
             >
               {footerCopy.termsOfService}
-            </Link>
+            </a>
           </div>
         </div>
       </div>
