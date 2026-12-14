@@ -265,9 +265,6 @@ export default function QuoteForm() {
   };
 
   return (
-    // Figma: 1129 x 232, radius 32, padding 40 / 49, overlaps the hero by 116px at 1440.
-    // The overlap comes from --qf-overlap, set by the hero wrapper (Upholstery.jsx)
-    // and scaled per breakpoint; it falls back to 0 if the form is used elsewhere.
     <form
       ref={form}
       onSubmit={handleSubmit}
@@ -396,7 +393,6 @@ export default function QuoteForm() {
         </div>
       </div>
 
-      {/* error slot (4 + 16) + mt-1 (4) = the 24px gap between inputs and button in Figma */}
       <div data-qf-submit className="mt-1">
         <button
           type="submit"
