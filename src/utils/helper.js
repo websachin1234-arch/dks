@@ -439,7 +439,3 @@ export const tosData = [
     highlight: "DKS Upholstery Pvt Ltd",
   },
 ];
-
-
-
-// dangerHTML
