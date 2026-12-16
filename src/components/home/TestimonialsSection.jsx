@@ -101,7 +101,7 @@ export default function TestimonialsSection() {
   return (
     <section
       ref={sectionRef}
-      className="reviews-section relative w-full overflow-hidden bg-white"
+      className="reviews-section relative w-full overflow-hidden bg-custom-white"
       aria-labelledby="loved-heading"
     >
       <div className="relative z-10 w-full max-w-391 mx-auto">

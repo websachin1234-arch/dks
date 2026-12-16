@@ -48,16 +48,11 @@ body {
 .reviews-section {
   position: relative;
   width: 100%;
-  background: #ffffff;
+  background: #fafafa;
   overflow: hidden;
-  padding: 18px 0 22px;
 }
 
-@media (min-width: 1024px) {
-  .reviews-section {
-    padding: 28px 0 22px;
-  }
-}
+
 
 .reviews-swiper {
   width: 100%;

@@ -173,7 +173,7 @@ export default function RootLayout({ children }) {
       lang="en-SG"
       className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">
+      <body className="min-h-full flex flex-col font-sans bg-custom-white">
         <JsonLd />
         <Navigation />
         {children}

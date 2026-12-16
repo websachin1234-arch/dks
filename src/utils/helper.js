@@ -115,109 +115,125 @@ export const trustedClientLogos = [
   { src: "/assets/images/png/embassy.png", width: 85, height: 78 },
 ];
 
-export const footerNavigation = [
-  { label: "Home", href: "#" },
-  { label: "Services", href: "#" },
-  { label: "Gallery", href: "#" },
-  { label: "About Us", href: "#" },
-  { label: "Blog", href: "#" },
-  { label: "FAQs", href: "#" },
-  { label: "Contact", href: "#" },
-];
-
-export const footerGallery = [
-  "/assets/images/png/footer_img.png",
-  "/assets/images/png/footer_img_1.png",
-  "/assets/images/png/footer_img_2.png",
-  "/assets/images/png/footer_img_3.png",
-  "/assets/images/png/footer_img_4.png",
-  "/assets/images/png/footer_img_5.png",
-];
-
-export const footerServiceGroups = [
-  ["Reupholstery", "Covers & Cushions", "Foam & Filling"],
-  ["Beds & Headboards", "Built Ins", "Custom Furniture"],
-  ["Repairs & On Site", "Outdoor & Commercial", "Cleaning", "Revarnishing"],
-];
-
-export const footerAddress = {
-  icon: "/assets/images/svg/location_icon.svg",
-  alt: "location",
-  text: "Defu Industrial Estate Address: 37 Defu Lane 10, #01/41, Singapore 539214",
-};
-
-export const footerSocials = [
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com",
-    icon: "/assets/images/svg/instagram_icon.svg",
+export const footerData = {
+  logo: {
+    src: "/assets/images/svg/logo.svg",
+    alt: "DKS International",
+    href: "#",
   },
-  {
-    name: "Facebook",
-    href: "https://www.facebook.com/",
-    icon: "/assets/images/svg/facebook_icon.svg",
-  },
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com",
-    icon: "/assets/images/svg/linkdin_icon.svg",
-  },
-];
-
-export const footerContacts = [
-  {
-    type: "phone",
-    icon: "/assets/images/svg/whatsapp_icon.svg",
-    iconWidth: 16,
-    iconHeight: 16,
-    links: [
-      { text: "98385685,", href: "tel:98385685" },
-      { text: "93832006", href: "tel:93832006" },
-    ],
-  },
-  {
-    type: "phone",
-    icon: "/assets/images/svg/coll_icon.svg",
-    iconWidth: 15,
-    iconHeight: 15,
-    links: [{ text: "62844186", href: "tel:62844186" }],
-  },
-  {
-    type: "email",
-    icon: "/assets/images/svg/dm_icon.svg",
-    iconWidth: 13,
-    iconHeight: 13,
-    links: [
-      {
-        text: "info@dksinternational.com",
-        href: "mailto:info@dksinternational.com",
-      },
-      {
-        text: "dks.int@live.com",
-        href: "mailto:dks.int@live.com",
-      },
-    ],
-  },
-];
-
-export const footerCopy = {
-  logoAlt: "DKS International",
   introduction:
     "At DKS, we specialize in expert upholstery, custom furniture, and repairs combining craftsmanship with care to bring new life to your furniture.",
-  followUs: "Follow Us",
-  followIconAlt: "follow",
+  divider: {
+    src: "/assets/images/svg/footer_line.svg",
+    alt: "line",
+  },
+  address: {
+    icon: "/assets/images/svg/location_icon.svg",
+    alt: "location",
+    text: "Defu Industrial Estate Address: 37 Defu Lane 10, #01/41, Singapore 539214",
+    href: "https://maps.app.goo.gl/YqqPAhexhqE1hoku9",
+  },
+  follow: {
+    icon: "/assets/images/svg/follow_icon.svg",
+    alt: "follow",
+    label: "Follow Us",
+  },
+  socials: [
+    {
+      name: "Instagram",
+      href: "https://www.instagram.com",
+      icon: "/assets/images/svg/instagram_icon.svg",
+    },
+    {
+      name: "Facebook",
+      href: "https://www.facebook.com/",
+      icon: "/assets/images/svg/facebook_icon.svg",
+    },
+    {
+      name: "LinkedIn",
+      href: "https://www.linkedin.com",
+      icon: "/assets/images/svg/linkdin_icon.svg",
+    },
+  ],
+  contacts: [
+    {
+      type: "phone",
+      icon: "/assets/images/svg/whatsapp_icon.svg",
+      iconWidth: 16,
+      iconHeight: 16,
+      links: [
+        { text: "98385685,", href: "tel:98385685" },
+        { text: "93832006", href: "tel:93832006" },
+      ],
+    },
+    {
+      type: "phone",
+      icon: "/assets/images/svg/coll_icon.svg",
+      iconWidth: 15,
+      iconHeight: 15,
+      links: [{ text: "62844186", href: "tel:62844186" }],
+    },
+    {
+      type: "email",
+      icon: "/assets/images/svg/dm_icon.svg",
+      iconWidth: 13,
+      iconHeight: 13,
+      links: [
+        {
+          text: "info@dksinternational.com",
+          href: "mailto:info@dksinternational.com",
+        },
+        { text: "dks.int@live.com", href: "mailto:dks.int@live.com" },
+      ],
+    },
+  ],
+  navigation: [
+    { label: "Home", href: "#" },
+    { label: "Services", href: "#" },
+    { label: "Gallery", href: "#" },
+    { label: "About Us", href: "#" },
+    { label: "Blog", href: "#" },
+    { label: "FAQs", href: "#" },
+    { label: "Contact", href: "#" },
+  ],
   galleryAltPrefix: "Gallery",
-  dividerAlt: "line",
-  termsOfService: "Terms of Service",
-  copyrightPrefix: "Copyright ©",
-  copyright:
-    "DKS Upholstery Pte Ltd | DKS International Supplier & Services. All Rights Reserved.",
-};
-
-export const footerAssets = {
-  logo: "/assets/images/svg/logo.svg",
-  followIcon: "/assets/images/svg/follow_icon.svg",
-  divider: "/assets/images/svg/footer_line.svg",
+  gallery: [
+    { src: "/assets/images/png/footer_img.png" },
+    { src: "/assets/images/png/footer_img_1.png" },
+    { src: "/assets/images/png/footer_img_2.png" },
+    { src: "/assets/images/png/footer_img_3.png" },
+    { src: "/assets/images/png/footer_img_4.png" },
+    { src: "/assets/images/png/footer_img_5.png" },
+  ],
+  serviceGroups: [
+    {
+      items: [
+        { label: "Reupholstery", href: "#" },
+        { label: "Covers & Cushions", href: "#" },
+        { label: "Foam & Filling", href: "#" },
+      ],
+    },
+    {
+      items: [
+        { label: "Beds & Headboards", href: "#" },
+        { label: "Built Ins", href: "#" },
+        { label: "Custom Furniture", href: "#" },
+      ],
+    },
+    {
+      items: [
+        { label: "Repairs & On Site", href: "#" },
+        { label: "Outdoor & Commercial", href: "#" },
+        { label: "Cleaning", href: "#" },
+        { label: "Revarnishing", href: "#" },
+      ],
+    },
+  ],
+  termsOfService: { label: "Terms of Service", href: "#" },
+  copyright: {
+    prefix: "Copyright ©",
+    text: "DKS Upholstery Pte Ltd | DKS International Supplier & Services. All Rights Reserved.",
+  },
 };
 
 export const homepageAssets = {
@@ -297,8 +313,7 @@ export const BLOG_DATA = [
   {
     slug: "best-upholstery-fabrics-2025",
     title: "Best Upholstery Fabrics 2025",
-    des:
-      "Explore the top trending and durable fabrics for sofas and chairs in 2025.",
+    des: "Explore the top trending and durable fabrics for sofas and chairs in 2025.",
     thumbnail: "/assets/images/webp/men-working.webp",
   },
 ];
@@ -385,9 +400,6 @@ export const getBlogPostBySlug = (slug) => {
   if (!summary || !details) return undefined;
   return { ...summary, ...details };
 };
-
-
-
 
 export const tosPageCopy = {
   heading: "Terms of Service",

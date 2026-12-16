@@ -136,7 +136,7 @@ export default function Tips() {
   );
 
   return (
-    <section ref={sectionRef} className="w-full bg-white text-[#111111]">
+    <section ref={sectionRef} className="w-full bg-custom-white text-[#111111]">
       <div className="mx-auto flex min-h-139.5 max-w-295  flex-col pb-20 px-5 lg:pb-35">
         <div className="w-full">
           <div className="mb-12.5 flex flex-col gap-5 md:flex-row md:items-start items-center justify-between">
@@ -199,7 +199,7 @@ export default function Tips() {
                       <p className="mt-1.5 line-clamp-4 text-base leading-160 text-[#555555]">
                         {featuredPost.des}
                       </p>
-                      <span className="mt-auto inline-flex w-fit items-center gap-1 pt-6 text-base font-semibold text-custom-green">
+                      <span className="group mt-auto inline-flex w-fit items-center gap-1 pt-6 text-base font-semibold text-custom-green transition-colors duration-300 hover:text-green-700">
                         Learn More
                         <Image
                           src="/assets/images/svg/green-arrow.svg"
@@ -207,6 +207,7 @@ export default function Tips() {
                           width={20}
                           height={20}
                           aria-hidden="true"
+                          className="transition-transform duration-300 ease-out group-hover:translate-x-1.5"
                         />
                       </span>
                     </div>
