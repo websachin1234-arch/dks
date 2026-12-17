@@ -192,7 +192,7 @@ export const footerData = {
     { label: "Services", href: "#" },
     { label: "Gallery", href: "#" },
     { label: "About Us", href: "#" },
-    { label: "Blog", href: "#" },
+    { label: "Blog", href: "/blog" },
     { label: "FAQs", href: "#" },
     { label: "Contact", href: "#" },
   ],
@@ -229,7 +229,7 @@ export const footerData = {
       ],
     },
   ],
-  termsOfService: { label: "Terms of Service", href: "#" },
+  termsOfService: { label: "Terms of Service", href: "/tos" },
   copyright: {
     prefix: "Copyright ©",
     text: "DKS Upholstery Pte Ltd | DKS International Supplier & Services. All Rights Reserved.",
